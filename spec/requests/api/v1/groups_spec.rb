@@ -1,7 +1,6 @@
 require 'swagger_helper'
 
 RSpec.describe 'api/v1/groups', type: :request do
-
   path '/api/v1/groups' do
     get 'List all groups' do
       tags 'Groups'
@@ -27,7 +26,7 @@ RSpec.describe 'api/v1/groups', type: :request do
                   attributes: {
                     type: :object,
                     properties: {
-                      name: { type: :string },
+                      name: { type: :string }
                     }
                   }
                 }

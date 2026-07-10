@@ -5,14 +5,14 @@ class Api::V1::Users::RegistrationsController < Devise::RegistrationsController
 
   def respond_with(current_user, _opts = {})
     if resource.persisted?
-      token = request.env['warden-jwt_auth.token']
+      token = request.env["warden-jwt_auth.token"]
       cookies.signed[:jwt] = {
         value: token,
         httponly: true,
         secure: Rails.env.production?
       }
       render json: {
-        status: { code: 201, message: 'Signed up successfully.' },
+        status: { code: 201, message: "Signed up successfully." },
         data: UserSerializer.new(current_user).serializable_hash[:data][:attributes]
       }, status: :created
     else

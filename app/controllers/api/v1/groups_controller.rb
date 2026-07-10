@@ -19,7 +19,7 @@ module Api
       # POST /groups
       def create
         @group = Group.new(group_params)
-      
+
         if @group.save
           render json: GroupSerializer.new(@group).serializable_hash, status: :created
         else
@@ -42,7 +42,7 @@ module Api
           render json: { error: "Cannot delete group with existing products" }, status: :unprocessable_content
           return
         end
-      
+
         @group.destroy!
         render json: { notice: "Group deleted successfully" }, status: :ok
       end

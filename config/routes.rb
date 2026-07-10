@@ -1,6 +1,6 @@
 Rails.application.routes.draw do
-  mount Rswag::Ui::Engine => '/api-docs'
-  mount Rswag::Api::Engine => '/api-docs'
+  mount Rswag::Ui::Engine => "/api-docs"
+  mount Rswag::Api::Engine => "/api-docs"
   resources :products
   devise_for :users,
     path: "api/v1/users",
@@ -14,12 +14,12 @@ Rails.application.routes.draw do
       namespace :v1 do
         resources :groups
         resources :products do
-          resources :related_products, only: [:index]
+          resources :related_products, only: [ :index ]
           collection do
             get :search
           end
         end
-        get 'profile', to: 'profile#show'
+        get "profile", to: "profile#show"
       end
     end
 

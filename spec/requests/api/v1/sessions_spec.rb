@@ -2,22 +2,21 @@ require 'swagger_helper'
 
 RSpec.describe "Api::V1::Users", type: :request do
   path '/api/v1/users/login' do
-
     post 'Login a user' do
       tags 'Sessions'
-      security [] 
+      security []
       consumes 'application/json'
       parameter name: 'user', in: :body, schema: {
         type: :object,
         properties: {
           email: { type: :string },
-          password: {type: :string},
+          password: { type: :string }
         },
         required: [ 'email', 'password' ]
       }
 
       response '200', 'login successfully' do
-        let(:Authorization) {nil}
+        let(:Authorization) { nil }
         before { create(:user, email: 'testem@gmail.com', password: 'Password123') }
         let(:user) { { user: { email: 'testem@gmail.com', password: "Password123" } } }
 
@@ -30,14 +29,9 @@ RSpec.describe "Api::V1::Users", type: :request do
         let(:user) { { user: { email: 'test@gmail.com', password: "Password124" } } }
         run_test!
       end
-
     end
-
-    
-    
   end
   path '/api/v1/users/logout' do
-
     delete 'Logout a user' do
       tags 'Sessions'
       consumes 'application/json'
@@ -54,7 +48,6 @@ RSpec.describe "Api::V1::Users", type: :request do
         let(:Authorization) { nil }
         run_test!
       end
-
     end
   end
 end

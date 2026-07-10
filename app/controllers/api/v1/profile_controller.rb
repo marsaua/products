@@ -2,7 +2,7 @@ module Api
     module V1
       class ProfileController < ApplicationController
         before_action :authenticate_user!
-  
+
         def show
           puts "CURRENT USER: #{current_user.inspect}"
 
@@ -10,4 +10,4 @@ module Api
         end
       end
     end
-  end
+end

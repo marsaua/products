@@ -17,7 +17,7 @@ RSpec.configure do |config|
   config.openapi_specs = {
     'v1/swagger.yaml' => {
       openapi: '3.0.1',
-      security: [{ bearerAuth: [] }],
+      security: [ { bearerAuth: [] } ],
       info: {
         title: 'API V1',
         version: 'v1'
@@ -34,7 +34,7 @@ RSpec.configure do |config|
       paths: {},
       servers: [
         {
-          url: 'http://localhost:5000',
+          url: 'http://localhost:5000'
         }
       ]
     }

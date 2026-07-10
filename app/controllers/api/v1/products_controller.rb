@@ -6,7 +6,7 @@ module Api
       # GET /products
       def index
         cache_key = "products/page/#{params[:page] || 1}"
-        
+
         result = Rails.cache.fetch(cache_key, expires_in: 1.hour) do
           products = Product.includes(:group).order(created_at: :desc).page(params[:page]).per(10)
           {
@@ -18,7 +18,7 @@ module Api
             }
           }
         end
-        
+
         render json: result
       end
 
@@ -33,12 +33,12 @@ module Api
           render json: { error: "Unauthorized" }, status: :unauthorized
           return
         end
-      
+
         unless current_user.admin?
           render json: { error: "Forbidden" }, status: :forbidden
           return
         end
-      
+
         @product = Product.new(product_params)
         if @product.save
           GenerateProductDescriptionJob.perform_later(@product.id)
@@ -67,12 +67,12 @@ module Api
         query = params[:query]
         products = Product.all
         result = ::AiService.search(query, products)
-        
+
         if result.nil?
           render json: { error: "AI service unavailable" }, status: :service_unavailable
           return
         end
-      
+
         ids = JSON.parse(result)
         render json: ProductSerializer.new(Product.where(id: ids)).serializable_hash
       end
@@ -93,4 +93,3 @@ module Api
     end
   end
 end
-

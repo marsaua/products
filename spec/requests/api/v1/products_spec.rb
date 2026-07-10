@@ -16,7 +16,7 @@ RSpec.describe 'api/v1/products', type: :request do
         before { login_as(user) }
         let(:products) { create_list(:product, 3, group: group) }
         let(:page) { 1 }
-        
+
         schema type: :object,
           properties: {
             data: {
@@ -64,7 +64,7 @@ RSpec.describe 'api/v1/products', type: :request do
           price: { type: :number },
           group_id: { type: :integer }
         },
-        required: ['name', 'price']
+        required: [ 'name', 'price' ]
       }
 
       response '201', 'product created' do

@@ -4,7 +4,7 @@ class GenerateProductDescriptionJob < ApplicationJob
   def perform(product_id)
     product = Product.find_by(id: product_id)
     return unless product
-    return if product.description.present? 
+    return if product.description.present?
 
     prompt = <<~PROMPT
       Generate a short product description (2-3 sentences) for:

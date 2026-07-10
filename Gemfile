@@ -23,11 +23,11 @@ gem "solid_cable"
 
 gem "rack-cors"
 
-gem 'jsonapi-serializer'
+gem "jsonapi-serializer"
 
 gem "devise"
 
-gem 'devise-jwt'
+gem "devise-jwt"
 
 # Pagination
 gem "kaminari"
@@ -55,10 +55,10 @@ gem "image_processing", "~> 1.2"
 
 gem "sidekiq"
 gem "sidekiq-cron"
-gem 'redis', '>= 5.4.1'
+gem "redis", ">= 5.4.1"
 
 # to protect N+1
-gem 'bullet', '>= 6.1'
+gem "bullet", ">= 6.1"
 
 group :development, :test do
   # See https://guides.rubyonrails.org/debugging_rails_applications.html#debugging-with-the-debug-gem
