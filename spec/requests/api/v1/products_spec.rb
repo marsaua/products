@@ -3,6 +3,7 @@ require 'swagger_helper'
 
 RSpec.describe 'api/v1/products', type: :request do
   let(:group) { create(:group) }
+  let(:product) { create(:product, group: group) }
 
   path '/api/v1/products' do
     get 'List all products' do

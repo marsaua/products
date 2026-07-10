@@ -104,6 +104,9 @@ redis-server          # terminal 1
 bundle exec sidekiq   # terminal 2
 rails s -p 5000       # terminal 3
 
+# Test
+bundle exec rspec
+
 # Frontend
 npm install
 npm run dev           # runs on :5173, proxies /api to :5000
