@@ -30,8 +30,8 @@ RSpec.describe 'api/v1/products', type: :request do
                   attributes: {
                     type: :object,
                     properties: {
-                      name: { type: :string },
-                      price: { type: :string },
+                      name: { type: :string, minLength: 2 },
+                      price: { type: :string, minimum: 0.01 },
                       description: { type: :string },
                       image: { type: :string },
                       group_id: { type: :string },

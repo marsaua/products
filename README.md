@@ -109,7 +109,12 @@ bundle exec rspec
 
 # Frontend
 npm install
-npm run dev           # runs on :5173, proxies /api to :5000
+npm run dev
+
+# runs on :5173, proxies /api to :5000
+
+#Rubocop
+bundle exec rubocop --auto-correct
 ```
 
 ---
