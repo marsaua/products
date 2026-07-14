@@ -45,6 +45,5 @@ RSpec.describe Product, type: :model do
       product = build(:product)
       expect(product).to be_valid
     end
-
   end
 end

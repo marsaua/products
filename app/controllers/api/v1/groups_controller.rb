@@ -7,21 +7,38 @@ module Api
       # GET /groups
       def index
         @groups = Group.all
-
         render json: GroupSerializer.new(@groups).serializable_hash
       end
 
       # GET /groups/1
       def show
-        render json: @group
+        products = @group.products
+        products = products.where("name LIKE ?", "%#{params[:query]}%") if params[:query].present?
+
+        render json: {
+          group: GroupSerializer.new(@group).serializable_hash,
+          products: ProductSerializer.new(products).serializable_hash
+        }
       end
 
       # POST /groups
       def create
-        @group = Group.new(group_params)
+        unless current_user
+          render json: { error: "Unauthorized" }, status: :unauthorized
+          return
+        end
 
+        unless current_user.admin?
+          render json: { error: "Forbidden" }, status: :forbidden
+          return
+        end
+
+        @group = Group.new(group_params)
         if @group.save
-          render json: GroupSerializer.new(@group).serializable_hash, status: :created
+          render json: {
+            data: GroupSerializer.new(@group).serializable_hash,
+            notice: "Group created successfully"
+          }, status: :created
         else
           render json: @group.errors, status: :unprocessable_content
         end
@@ -44,7 +61,7 @@ module Api
         end
 
         @group.destroy!
-        render json: { notice: "Group deleted successfully" }, status: :ok
+        head :no_content
       end
 
       private

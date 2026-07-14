@@ -41,6 +41,86 @@ paths:
                               type: string
         '401':
           description: unauthorized without login
+    post:
+      summary: Create a group
+      tags:
+      - Groups
+      security:
+      - bearerAuth: []
+      parameters: []
+      responses:
+        '201':
+          description: group created
+        '403':
+          description: forbidden for non-admin
+        '401':
+          description: unauthorized
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+              required:
+              - name
+  "/api/v1/groups/{id}":
+    parameters:
+    - name: id
+      in: path
+      required: true
+      schema:
+        type: string
+    get:
+      summary: Show a group
+      tags:
+      - Groups
+      parameters:
+      - name: query
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: group found with filter
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  group:
+                    type: object
+                  products:
+                    type: object
+        '404':
+          description: group not found
+        '401':
+          description: unauthorized
+    patch:
+      summary: Update a group
+      tags:
+      - Groups
+      parameters: []
+      responses:
+        '200':
+          description: group updated
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+    delete:
+      summary: Delete a group
+      tags:
+      - Groups
+      responses:
+        '204':
+          description: group deleted
   "/api/v1/products":
     get:
       summary: List all products
@@ -74,8 +154,10 @@ paths:
                           properties:
                             name:
                               type: string
+                              minLength: 2
                             price:
                               type: string
+                              minimum: 0.01
                             description:
                               type: string
                             image:

@@ -105,6 +105,7 @@ bundle exec sidekiq   # terminal 2
 rails s -p 5000       # terminal 3
 
 # Test
+rake rswag:specs:swaggerize
 bundle exec rspec
 
 # Frontend
